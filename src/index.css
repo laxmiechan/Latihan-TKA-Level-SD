@@ -1,0 +1,570 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f9f6;
+    color: #16221e;
+  }
+
+  .dark body {
+    background-color: #0d1512;
+    color: #e6efeb;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.dot-grid-bg {
+  background-color: #fafcfa;
+  background-image: radial-gradient(rgba(15, 118, 110, 0.14) 1.35px, transparent 1.35px);
+  background-size: 22px 22px;
+}
+
+.dark .dot-grid-bg {
+  background-color: #111c18;
+  background-image: radial-gradient(rgba(45, 212, 191, 0.14) 1.35px, transparent 1.35px);
+  background-size: 22px 22px;
+}
+
+.hero-dot-matrix {
+  background-image: radial-gradient(rgba(15, 118, 110, 0.15) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+.dark .hero-dot-matrix {
+  background-image: radial-gradient(rgba(94, 234, 212, 0.13) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --spot-alpha: 0;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-alpha);
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(13, 148, 136, 0.11),
+    transparent 65%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(45, 212, 191, 0.14),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover {
+  --spot-alpha: 1;
+}
+
+.btn-tactile {
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(1.5px);
+}
+
+.chalkboard-surface {
+  background: radial-gradient(circle at 28% 22%, #195645 0%, #123f33 65%, #0c2e25 100%);
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatSlowDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(12deg);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(-14deg);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes cardRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bouncePop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.045);
+  }
+  65% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes answerWiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-7px);
+  }
+  38% {
+    transform: translateX(7px);
+  }
+  58% {
+    transform: translateX(-4px);
+  }
+  78% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes slideUpSpring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-35deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.22) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mascotJump {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(0, 6px, 0) scale(1.05, 0.94);
+  }
+  55% {
+    transform: translate3d(0, -18px, 0) scale(0.96, 1.05) rotate(-3deg);
+  }
+  80% {
+    transform: translate3d(0, 2px, 0) scale(1.02, 0.98) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes bimoWaveArm {
+  0%,
+  100% {
+    transform: translate(164px, 150px) rotate(-36deg);
+  }
+  50% {
+    transform: translate(164px, 150px) rotate(-66deg);
+  }
+}
+
+@keyframes bimoCelebrateRight {
+  0%,
+  100% {
+    transform: translate(164px, 150px) rotate(-42deg);
+  }
+  50% {
+    transform: translate(164px, 150px) rotate(-68deg);
+  }
+}
+
+@keyframes bimoCelebrateLeft {
+  0%,
+  100% {
+    transform: translate(76px, 150px) rotate(42deg);
+  }
+  50% {
+    transform: translate(76px, 150px) rotate(68deg);
+  }
+}
+
+@keyframes bimoCelebrateBody {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bimoBlink {
+  0%,
+  90%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bimoAntennaBob {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes bimoThinkingTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes confettiShoot {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1) rotate(var(--rot));
+  }
+}
+
+@keyframes floatingBadge {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.8);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(-50%, -14px, 0) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-50%, -26px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -42px, 0) scale(0.9);
+  }
+}
+
+@keyframes timerUrgent {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes barGrow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splitWordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shinySweep {
+  0% {
+    background-position: 140% center;
+  }
+  100% {
+    background-position: -40% center;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: floatSlowDrift 7s ease-in-out infinite;
+}
+
+.animate-float-drift-reverse {
+  animation: floatSlowReverse 8.5s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-rise {
+  opacity: 0;
+  animation: cardRise 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bounce-pop {
+  animation: bouncePop 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wiggle {
+  animation: answerWiggle 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-slide-up-spring {
+  animation: slideUpSpring 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-pop {
+  opacity: 0;
+  animation: starPop 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mascot-jump {
+  animation: mascotJump 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bimo-wave-arm {
+  animation: bimoWaveArm 0.9s ease-in-out infinite;
+}
+
+.bimo-celebrate-right {
+  animation: bimoCelebrateRight 0.55s ease-in-out infinite;
+}
+
+.bimo-celebrate-left {
+  animation: bimoCelebrateLeft 0.55s ease-in-out infinite;
+}
+
+.bimo-celebrate-body {
+  animation: bimoCelebrateBody 0.55s ease-in-out infinite;
+}
+
+.bimo-eyes-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bimoBlink 4.6s ease-in-out infinite;
+}
+
+.bimo-antenna-bob {
+  transform-origin: 120px 44px;
+  animation: bimoAntennaBob 2.6s ease-in-out infinite;
+}
+
+.bimo-thinking-tilt {
+  transform-origin: 120px 128px;
+  animation: bimoThinkingTilt 3.2s ease-in-out infinite;
+}
+
+.animate-confetti-shoot {
+  animation: confettiShoot var(--dur, 900ms) cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+}
+
+.animate-floating-badge {
+  animation: floatingBadge 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-timer-urgent {
+  animation: timerUrgent 1.1s ease-in-out infinite;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.split-word {
+  display: inline-block;
+  opacity: 0;
+  animation: splitWordReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shiny-text {
+  background: linear-gradient(
+    110deg,
+    #0f766e 20%,
+    #14b8a6 46%,
+    #f59e0b 52%,
+    #0f766e 76%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shinySweep 5.5s linear infinite;
+}
+
+.dark .shiny-text {
+  background: linear-gradient(
+    110deg,
+    #5eead4 20%,
+    #f8fafc 48%,
+    #fbbf24 54%,
+    #5eead4 78%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-drift,
+  .animate-float-drift-reverse,
+  .animate-pop-in,
+  .animate-card-rise,
+  .animate-view-enter,
+  .animate-bounce-pop,
+  .animate-wiggle,
+  .animate-slide-up-spring,
+  .animate-star-pop,
+  .animate-mascot-jump,
+  .bimo-wave-arm,
+  .bimo-celebrate-right,
+  .bimo-celebrate-left,
+  .bimo-celebrate-body,
+  .bimo-eyes-blink,
+  .bimo-antenna-bob,
+  .bimo-thinking-tilt,
+  .animate-confetti-shoot,
+  .animate-floating-badge,
+  .animate-timer-urgent,
+  .animate-bar-grow,
+  .split-word,
+  .shiny-text {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .spotlight-card::before {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
