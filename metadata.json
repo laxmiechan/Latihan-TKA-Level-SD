@@ -1,6 +1,6 @@
 {
   "name": "Bintang TKA SD",
-  "description": "Aplikasi belajar dan simulasi TKA Matematika & Bahasa Indonesia interaktif untuk anak kelas 5-6 SD bersama Bimo.",
+  "description": "Aplikasi belajar interaktif kelas 5–6 SD: Matematika, Bahasa Indonesia, IPAS, IPS, dan PPKn bersama Bimo.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

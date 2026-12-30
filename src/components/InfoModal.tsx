@@ -49,18 +49,18 @@ export const InfoModal: React.FC<InfoModalProps> = ({ kind, onClose }) => {
             ],
           }
         : {
-            title: 'Kisi-Kisi Lengkap 5 Mapel TKA SD',
+            title: 'Cakupan Latihan 5 Mata Pelajaran',
             items: [
               {
-                heading: 'Matematika & Bahasa Indonesia SD',
+                heading: 'Matematika & Bahasa Indonesia SD (TKA)',
                 body: 'Bilangan bulat, FPB/KPK, pecahan/diskon berlapis, kecepatan berpapasan & menyusul, geometri, kubus 3D, rata-rata; serta ide pokok campuran, inferensi, majas, kalimat efektif, dan ejaan EYD V.',
               },
               {
-                heading: 'IPAS / Sains SD',
+                heading: 'IPAS / Sains SD (latihan tambahan)',
                 body: 'Rantai makanan, simbiosis, organ pernapasan/pencernaan/peredaran darah, rangkaian listrik seri-paralel, pesawat sederhana, sifat cahaya & bunyi, rotasi-revolusi bumi, gerhana, dan adaptasi.',
               },
               {
-                heading: 'IPS & PPKn SD',
+                heading: 'IPS & PPKn SD (latihan tambahan)',
                 body: 'Zona waktu WIB/WITA/WIT, peta, sejarah Nusantara & Proklamasi, ASEAN, ekonomi, globalisasi; serta studi kasus Pancasila, hak & kewajiban, 4 norma, UUD 1945, lembaga negara, dan Bhinneka Tunggal Ika.',
               },
             ],

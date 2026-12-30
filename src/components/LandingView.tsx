@@ -19,7 +19,6 @@ import { BimoMascot } from './BimoMascot';
 import { CountUp, InteractiveMascot, MagneticButton, ShinyText, SplitText, SpotlightCard } from './MotionBits';
 import { ALL_QUESTIONS, HARD_QUESTIONS, LESSONS } from '../data/curriculum';
 import { SUBJECT_LIST } from '../data/subjects';
-import { getDaysUntilTka } from '../utils/quizLogic';
 
 interface LandingViewProps {
   musicOn: boolean;
@@ -40,7 +39,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
   onEnterHub,
   onOpenParentGuide,
 }) => {
-  const daysLeft = getDaysUntilTka();
+  const now = new Date();
+  const hasKnownSchedule = now < new Date(2027, 3, 5);
+  const daysLeft = Math.max(0, Math.ceil((new Date(2027, 3, 5).getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86400000));
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f9f6] dark:bg-[#0d1512] text-[#16221e] dark:text-[#e6efeb]">
@@ -147,7 +148,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           {/* Left Typographic Hero */}
           <div className="lg:col-span-7 space-y-6">
             <p className="text-sm font-semibold">
-              <ShinyText>5 Mata Pelajaran TKA SD</ShinyText>
+              <ShinyText>Latihan TKA + 3 Mapel Tambahan</ShinyText>
               <span className="text-slate-400 dark:text-slate-500 mx-2" aria-hidden="true">·</span>
               <span className="text-slate-600 dark:text-slate-300 whitespace-nowrap">
                 Kelas 5–6 SD
@@ -159,7 +160,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-              Bank soal lengkap Matematika, Bahasa Indonesia, IPAS, IPS, dan PPKn dengan lebih dari 100 tantangan HOTS &amp; sulit beserta pembahasan langkah demi langkah.
+              Bank soal Matematika dan Bahasa Indonesia untuk persiapan TKA, ditambah IPAS, IPS, dan PPKn untuk latihan sekolah. Lebih dari 100 tantangan HOTS &amp; sulit beserta pembahasan langkah demi langkah.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -232,9 +233,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <span className="text-xs font-medium text-teal-200">Hitung mundur TKA</span>
               <div>
                 <div className="font-display font-extrabold text-4xl sm:text-5xl text-amber-300 leading-none">
-                  <CountUp to={daysLeft} />
+                  {hasKnownSchedule ? <CountUp to={daysLeft} /> : '—'}
                 </div>
-                <div className="text-xs text-teal-100 mt-1.5">hari lagi · 5–8 April</div>
+                <div className="text-xs text-teal-100 mt-1.5">{hasKnownSchedule ? 'hari lagi · 5–8 April 2027' : 'Lihat jadwal resmi terkini'}</div>
               </div>
             </SpotlightCard>
 
@@ -389,7 +390,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </section>
 
       <footer className="mt-auto py-8 px-5 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/80 dark:border-emerald-950">
-        Bintang TKA · Studio Belajar 5 Mata Pelajaran SD · {ALL_QUESTIONS.length} Soal · Progres tersimpan lokal di perangkat ini
+        Bintang TKA · Studio Belajar 5 Mata Pelajaran SD · {ALL_QUESTIONS.length} Soal · Progres tersimpan lokal di perangkat ini<br />Proyek belajar independen, bukan aplikasi atau soal resmi TKA.
       </footer>
     </div>
   );
